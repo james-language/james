@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "error.h"
+#include "scribe.h"
+
 static const char* const JAMES_EXTENSION = ".jms";
 
 int main(int argc, char *argv[]) {
@@ -16,7 +19,13 @@ int main(int argc, char *argv[]) {
         return EXIT_FAILURE;
     }
 
-    printf("File: %s\n", argv[1]);
+    Error error = scribe(argv[1]);
+    fprintf(stderr,
+        "%zu:%zu: error: %s (%d)\n",
+        error.source.line,
+        error.source.column,
+        error_string(error.code),
+        (int)error.code);
 
     printf("\n");
 
