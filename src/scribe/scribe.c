@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 #include "error.h"
 #include "scribe.h"
 #include "source_location.h"
