@@ -3,6 +3,7 @@
 
 #include "error.h"
 
+
 Error scribe(const char* const file);
 
 #endif

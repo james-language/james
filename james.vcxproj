@@ -21,10 +21,12 @@
   <ItemGroup>
     <ClCompile Include="src\error\error.c" />
     <ClCompile Include="src\james.c" />
+    <ClCompile Include="src\scribe\lexer.c" />
     <ClCompile Include="src\scribe\scribe.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\error.h" />
+    <ClInclude Include="include\lexer.h" />
     <ClInclude Include="include\scribe.h" />
     <ClInclude Include="include\source_location.h" />
   </ItemGroup>
@@ -123,6 +125,7 @@
       <LanguageStandard>stdcpp20</LanguageStandard>
       <CompileAs>CompileAsC</CompileAs>
       <AdditionalIncludeDirectories>include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <TreatWarningAsError>true</TreatWarningAsError>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>

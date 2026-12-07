@@ -5,7 +5,14 @@
 #include "error.h"
 #include "scribe.h"
 
+
 static const char* const JAMES_EXTENSION = ".jms";
+
+
+static Error process_file(const char* const file) {
+    return scribe(file);
+}
+
 
 int main(int argc, char *argv[]) {
     if (argc != 2) {
@@ -19,7 +26,7 @@ int main(int argc, char *argv[]) {
         return EXIT_FAILURE;
     }
 
-    Error error = scribe(argv[1]);
+    Error error = process_file(argv[1]);
     fprintf(stderr,
         "%zu:%zu: error: %s (%d)\n",
         error.source.line,
