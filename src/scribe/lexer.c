@@ -5,14 +5,18 @@
 
 #include "error.h"
 #include "lexer.h"
+#include "token.h"
 
 
 #define BYTE_LEN 1
 #define OFFSET_ZERO 0
 
 
-static Error get_file_as_bytes(const char* const file) {
+static Error get_file_as_bytes(const char* const file, uint8_t** const file_bytes, size_t* const file_size) {
+	size_t bytes = 0;
+	uint8_t* data = NULL;
 	Error error = ERROR_OK;
+	long size = 0;
 
 	FILE* handle = fopen(file,"rb");
 	if (!handle) {
@@ -25,7 +29,7 @@ static Error get_file_as_bytes(const char* const file) {
 		goto finally;
 	}
 
-	long size = ftell(handle);
+	size = ftell(handle);
 	if (size < 0) {
 		error = error_make(ERR_FILE_TELL, IGNORE_LINE, IGNORE_COLUMN);
 		goto finally;
@@ -34,21 +38,19 @@ static Error get_file_as_bytes(const char* const file) {
 		error = error_make(ERR_FILE_EMPTY, IGNORE_LINE, IGNORE_COLUMN);
 		goto finally;
 	}
-	printf("size: %ld\n", size);
 
 	if (fseek(handle, OFFSET_ZERO, SEEK_SET) != 0) {
 		error = error_make(ERR_FILE_SEEK, IGNORE_LINE, IGNORE_COLUMN);
 		goto finally;
 	}
 
-	uint8_t* data = malloc((size_t)size);
+	data = malloc((size_t)size);
 	if (!data) {
 		error = error_make(ERR_MEM_ALLOCATE, IGNORE_LINE, IGNORE_COLUMN);
 		goto finally;
 	}
-	printf("data at: %p\n", (void*)data);
 
-	size_t bytes = fread(data, BYTE_LEN, (size_t)size, handle);
+	bytes = fread(data, BYTE_LEN, (size_t)size, handle);
 	if (bytes != (size_t)size) {
 		if (ferror(handle)) {
 			error = error_make(ERR_FILE_READ, IGNORE_LINE, IGNORE_COLUMN);
@@ -58,25 +60,34 @@ static Error get_file_as_bytes(const char* const file) {
 		free(data);
 		goto finally;
 	}
-	printf("bytes read: %zu\n", bytes);
-	printf("first: 0x%02X '%c', last: 0x%02X '%c'\n",
-		data[0],
-		isprint(data[0]) ? data[0] : '.',
-		data[bytes - 1],
-		isprint(data[bytes - 1]) ? data[bytes - 1] : '.'
-	);
 
 	finally:
 	if (handle && fclose(handle) != 0 && error.code == ERR_OK)
 		error = error_make(ERR_FILE_CLOSE, IGNORE_LINE, IGNORE_COLUMN);
 
+	if (error.code == ERR_OK) {
+		*file_bytes = data;
+		*file_size = (size_t)size;
+	}
+	else {
+		*file_bytes = NULL;
+		*file_size = 0;
+	}
+
 	return error;
 }
 
 Error lex(const char* const file) {
-	Error error = get_file_as_bytes(file);
+	uint8_t* file_bytes = NULL;
+	size_t file_size = 0;
 
-	printf("File: %s\n", file);
+	Error error = get_file_as_bytes(file, &file_bytes, &file_size);
+
+	if (error.code == ERR_OK && file_size > 0) {
+		Token* file_tokens = NULL;
+
+		error = get_tokens(file_bytes, &file_tokens);
+	}
 
 	return error;
 }

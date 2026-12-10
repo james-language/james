@@ -23,12 +23,14 @@
     <ClCompile Include="src\james.c" />
     <ClCompile Include="src\scribe\lexer.c" />
     <ClCompile Include="src\scribe\scribe.c" />
+    <ClCompile Include="src\scribe\token.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\error.h" />
     <ClInclude Include="include\lexer.h" />
     <ClInclude Include="include\scribe.h" />
     <ClInclude Include="include\source_location.h" />
+    <ClInclude Include="include\token.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

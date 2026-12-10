@@ -21,6 +21,7 @@ typedef enum ErrorCode
     ERR_MEM_ALLOCATE
 } ErrorCode;
 
+
 typedef struct Error
 {
     SourceLocation source;
@@ -38,11 +39,7 @@ typedef struct Error
     } )
 
 
-static inline Error error_make(
-    const ErrorCode code,
-    const size_t line,
-    const size_t column)
-{
+static inline Error error_make(const ErrorCode code, const size_t line, const size_t column) {
     return (Error) {
         .code   = code,
         .source = { .line = line, .column = column }
