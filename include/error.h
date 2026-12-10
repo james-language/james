@@ -11,13 +11,20 @@ typedef enum ErrorCode
     ERR_OK = 0,
 
     ERR_FILE_CLOSE,
-    ERR_FILE_OPEN
+    ERR_FILE_EMPTY,
+    ERR_FILE_OPEN,
+    ERR_FILE_READ,
+    ERR_FILE_SEEK,
+    ERR_FILE_TELL,
+    ERR_FILE_UNEXPECTED_EOF,
+
+    ERR_MEM_ALLOCATE
 } ErrorCode;
 
 typedef struct Error
 {
-    ErrorCode code;
     SourceLocation source;
+    ErrorCode code;
 } Error;
 
 
